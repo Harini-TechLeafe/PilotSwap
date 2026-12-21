@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/prices", "destination": "https://api.coingecko.com/api/v3/simple/price" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

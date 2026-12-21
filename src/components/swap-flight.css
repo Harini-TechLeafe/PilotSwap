@@ -1,0 +1,33 @@
+/* Token → token plane flight. Transform/opacity only; colours come from the theme variables in index.css. */
+.swap-flight { position: relative; max-width: 100%; }
+.sf-arc { position: absolute; inset: 0; overflow: visible; }
+.sf-arc path { fill: none; stroke: rgb(var(--c-horizon) / 0.28); stroke-width: 1.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+
+.sf-token {
+  position: absolute; display: inline-flex; border-radius: 9999px;
+  background: rgb(var(--c-panel)); box-shadow: 0 0 0 3px rgb(var(--c-panel)), 0 4px 14px rgb(var(--c-horizon) / 0.22);
+}
+.sf-token-to { animation: sf-land 2.6s ease-out infinite; }
+
+/* Zero-size pivot on the arc's centre; rotating it swings its child along the semicircle. */
+.sf-orbit { position: absolute; width: 0; height: 0; opacity: 0; will-change: transform, opacity; animation: sf-fly 2.6s infinite backwards; }
+.sf-plane, .sf-dot { position: absolute; }
+.sf-plane { fill: rgb(var(--c-horizon)); filter: drop-shadow(0 2px 3px rgb(var(--c-horizon) / 0.35)); }
+.sf-dot { display: block; border-radius: 9999px; background: rgb(var(--c-horizon)); }
+
+/* Fly for ~70% of the cycle, then a short rest so the loop reads as repeated trips, not one endless spin. */
+@keyframes sf-fly {
+  0%   { transform: rotate(-72deg); opacity: 0; animation-timing-function: ease-in-out; }
+  8%   { opacity: var(--o); }
+  70%  { transform: rotate(72deg); opacity: var(--o); }
+  78%  { transform: rotate(72deg); opacity: 0; }
+  100% { transform: rotate(72deg); opacity: 0; }
+}
+/* Destination icon gives a small nudge as the plane arrives. */
+@keyframes sf-land { 0%, 62% { transform: scale(1); } 72% { transform: scale(1.1); } 84%, 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-orbit, .sf-token-to { animation: none; }
+  .sf-orbit { opacity: var(--o); transform: rotate(0deg); }
+  .sf-orbit:not(:last-child) { display: none; }
+}
